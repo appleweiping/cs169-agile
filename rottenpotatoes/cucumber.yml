@@ -1,0 +1,5 @@
+# --guess lets Cucumber disambiguate when a step matches more than one
+# definition by preferring the one with the most literal (non-capture) text.
+# The custom "I am on the details page for ..." step and the generic Cucumber-Rails
+# "I am on ..." navigation step both match; --guess picks the specific one.
+default: --publish-quiet --guess

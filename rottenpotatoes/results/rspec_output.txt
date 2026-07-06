@@ -1,0 +1,40 @@
+
+Randomized with seed 13209
+
+MoviesController
+  GET #similar
+    when the movie has no director
+      redirects to the movies index
+      sets an explanatory flash notice
+    when the movie has a director
+      assigns an empty list when nobody shares the director
+      looks up the movie by id
+      renders the similar template
+      assigns the other movies by the same director
+  GET #index
+    remembers the chosen sort order in the session
+    remembers the chosen ratings in the session
+    assigns all ratings for the checkboxes
+    restricts the movies to the selected ratings
+
+Movie
+  #others_with_same_director
+    excludes the movie itself from the results
+    returns the other movies by the same director
+    treats a blank-string director as no director
+    returns an empty collection when no other movie shares the director
+    raises Movie::NoDirectorError when the movie has no director
+  .all_ratings
+    returns the list of MPAA ratings
+  .with_ratings
+    restricts to the requested ratings
+    returns every movie ordered by the sort column when ratings is nil
+    orders the restricted set by the given column
+
+Finished in 1.63 seconds (files took 16.79 seconds to load)
+19 examples, 0 failures
+
+Randomized with seed 13209
+
+Coverage report generated for RSpec to D:/Project/software-engineering/cs169-agile/rottenpotatoes/coverage.
+Line Coverage: 57.5% (46 / 80)

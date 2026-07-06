@@ -1,0 +1,54 @@
+
+Ruby intro part 1
+  #sum
+    is defined
+    returns correct sum [20 points]
+    works on the empty array [10 points]
+  #max_2_sum
+    is defined
+    returns the correct sum [7 points]
+    works even if 2 largest values are the same [3 points]
+    returns zero if array is empty [10 points]
+    returns value of the element if just one element [10 points]
+  #sum_to_n
+    is defined
+    returns true when any two elements sum to the second argument [30 points]
+    returns false for any single element array [5 points]
+    returns false for an empty array [5 points]
+
+#hello
+  is defined
+  The hello method returns the correct string [30 points]
+
+#starts_with_consonant?
+  is defined
+  classifies true cases [10 points]
+  classifies false cases [10 points]
+  works on the empty string [5 points]
+  works on nonletters [5 points]
+
+#binary_multiple_of_4?
+  is defined
+  classifies valid binary numbers [30 points]
+  rejects invalid binary numbers [10 points]
+
+BookInStock
+  is defined
+  getters and setters
+    sets ISBN [10 points]
+    sets price [10 points]
+    is able to change ISBN [10 points]
+    is able to change price [10 points]
+  constructor
+    rejects invalid ISBN number [10 points]
+    rejects zero price [10 points]
+    rejects negative price [10 points]
+  #price_as_string
+    is defined
+    displays 33.95 as "$33.95" [10 points]
+    displays 1.1 as $1.10 [10 points]
+    displays 20 as $20.00 [10 points]
+
+Finished in 0.16376 seconds (files took 2.2 seconds to load)
+34 examples, 0 failures
+

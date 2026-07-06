@@ -1,0 +1,100 @@
+Using the default profile...
+Feature: find movies with same director
+  As a movie buff
+  So that I can find more movies to enjoy
+  I want to see other movies by the director of a movie I like
+
+  Background: movies with directors in database # features/director.feature:7
+    Given the following movies exist:           # features/step_definitions/movie_steps.rb:5
+      | title                   | rating | director        | release_date |
+      | Star Wars               | PG     | George Lucas    | 25-May-1977  |
+      | THX-1138                | R      | George Lucas    | 11-Mar-1971  |
+      | American Graffiti       | PG     | George Lucas    | 11-Aug-1973  |
+      | Blade Runner            | R      | Ridley Scott    | 25-Jun-1982  |
+      | Alien                   | R      |                 | 25-May-1979  |
+
+  Scenario: find movies with same director (happy path)         # features/director.feature:17
+    Given I am on the details page for "Star Wars"              # features/step_definitions/movie_steps.rb:54
+    When I follow "Find Movies With Same Director"              # features/step_definitions/web_steps.rb:56
+    Then I should be on the Similar Movies page for "Star Wars" # features/step_definitions/movie_steps.rb:59
+    And I should see "THX-1138"                                 # features/step_definitions/web_steps.rb:105
+    And I should see "American Graffiti"                        # features/step_definitions/web_steps.rb:105
+    But I should not see "Blade Runner"                         # features/step_definitions/web_steps.rb:115
+
+  Scenario: can't find similar movies if we don't know the director (sad path) # features/director.feature:25
+    Given I am on the details page for "Alien"                                 # features/step_definitions/movie_steps.rb:54
+    When I follow "Find Movies With Same Director"                             # features/step_definitions/web_steps.rb:56
+    Then I should be on the RottenPotatoes home page                           # features/step_definitions/movie_steps.rb:64
+    And I should see "has no director"                                         # features/step_definitions/web_steps.rb:105
+
+Feature: display list of movies filtered by MPAA rating
+  As a concerned parent
+  So that I can quickly browse movies appropriate for my family
+  I want to see movies matching only certain MPAA ratings
+
+  Background: movies have been added to database # features/filter_movie_list.feature:7
+    Given the following movies exist:            # features/step_definitions/movie_steps.rb:5
+      | title                   | rating | release_date |
+      | Aladdin                 | G      | 25-Nov-1992  |
+      | The Terminator          | R      | 26-Oct-1984  |
+      | When Harry Met Sally    | R      | 21-Jul-1989  |
+      | The Help                | PG-13  | 10-Aug-2011  |
+      | Chocolat                | PG-13  | 5-Jan-2001   |
+      | Amelie                  | R      | 25-Apr-2001  |
+      | 2001: A Space Odyssey   | G      | 6-Apr-1968   |
+      | The Incredibles         | PG     | 5-Nov-2004   |
+      | Raiders of the Lost Ark | PG     | 12-Jun-1981  |
+      | Chicken Run             | G      | 21-Jun-2000  |
+    And I am on the RottenPotatoes home page     # features/step_definitions/web_steps.rb:44
+    Then 10 seed movies should exist             # features/step_definitions/movie_steps.rb:11
+
+  Scenario: restrict to movies with "PG" or "R" ratings                                                                            # features/filter_movie_list.feature:25
+    When I check the following ratings: PG, R                                                                                      # features/step_definitions/movie_steps.rb:24
+    And I press "Refresh"                                                                                                          # features/step_definitions/web_steps.rb:52
+    Then I should see the following movies: The Terminator, When Harry Met Sally, Amelie, The Incredibles, Raiders of the Lost Ark # features/step_definitions/movie_steps.rb:36
+    And I should not see the following movies: Aladdin, The Help, Chocolat, 2001: A Space Odyssey, Chicken Run                     # features/step_definitions/movie_steps.rb:36
+
+  Scenario: all ratings selected                        # features/filter_movie_list.feature:31
+    When I check the following ratings: G, PG, PG-13, R # features/step_definitions/movie_steps.rb:24
+    And I press "Refresh"                               # features/step_definitions/web_steps.rb:52
+    Then I should see all the movies                    # features/step_definitions/movie_steps.rb:46
+
+Feature: display list of movies sorted by different criteria
+  As an avid moviegoer
+  So that I can quickly browse movies based on my preferences
+  I want to see movies sorted by title or release date
+
+  Background: movies have been added to database # features/sort_movie_list.feature:7
+    Given the following movies exist:            # features/step_definitions/movie_steps.rb:5
+      | title                   | rating | release_date |
+      | Aladdin                 | G      | 25-Nov-1992  |
+      | The Terminator          | R      | 26-Oct-1984  |
+      | When Harry Met Sally    | R      | 21-Jul-1989  |
+      | The Help                | PG-13  | 10-Aug-2011  |
+      | Chocolat                | PG-13  | 5-Jan-2001   |
+      | Amelie                  | R      | 25-Apr-2001  |
+      | 2001: A Space Odyssey   | G      | 6-Apr-1968   |
+      | The Incredibles         | PG     | 5-Nov-2004   |
+      | Raiders of the Lost Ark | PG     | 12-Jun-1981  |
+      | Chicken Run             | G      | 21-Jun-2000  |
+    And I am on the RottenPotatoes home page     # features/step_definitions/web_steps.rb:44
+    Then 10 seed movies should exist             # features/step_definitions/movie_steps.rb:11
+
+  Scenario: sort movies alphabetically                                                # features/sort_movie_list.feature:25
+    When I select "Title" from "sort_by"                                              # features/step_definitions/web_steps.rb:85
+    And I press "Refresh"                                                             # features/step_definitions/web_steps.rb:52
+    Then I should see "2001: A Space Odyssey" before "Aladdin" in the movie list      # features/step_definitions/movie_steps.rb:16
+    And I should see "Aladdin" before "Amelie" in the movie list                      # features/step_definitions/movie_steps.rb:16
+    And I should see "Chicken Run" before "Chocolat" in the movie list                # features/step_definitions/movie_steps.rb:16
+    And I should see "The Terminator" before "When Harry Met Sally" in the movie list # features/step_definitions/movie_steps.rb:16
+
+  Scenario: sort movies in increasing order of release date                             # features/sort_movie_list.feature:33
+    When I select "Release date" from "sort_by"                                         # features/step_definitions/web_steps.rb:85
+    And I press "Refresh"                                                               # features/step_definitions/web_steps.rb:52
+    Then I should see "2001: A Space Odyssey" before "The Terminator" in the movie list # features/step_definitions/movie_steps.rb:16
+    And I should see "The Terminator" before "When Harry Met Sally" in the movie list   # features/step_definitions/movie_steps.rb:16
+    And I should see "When Harry Met Sally" before "The Help" in the movie list         # features/step_definitions/movie_steps.rb:16
+
+6 scenarios (6 passed)
+42 steps (42 passed)
+0m1.431s

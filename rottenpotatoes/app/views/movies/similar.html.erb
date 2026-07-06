@@ -1,0 +1,23 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Movies directed by <%= @movie.director %></h1>
+
+<p>Other movies sharing the director of "<%= @movie.title %>":</p>
+
+<div id="movies">
+  <% if @movies.empty? %>
+    <p id="no-similar">No other movies by this director were found.</p>
+  <% else %>
+    <% @movies.each do |movie| %>
+      <%= render movie %>
+      <p>
+        <%= link_to "Show this movie", movie %>
+      </p>
+    <% end %>
+  <% end %>
+</div>
+
+<div>
+  <%= link_to "Back to '#{@movie.title}'", @movie %> |
+  <%= link_to "Back to movies", movies_path %>
+</div>

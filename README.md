@@ -31,7 +31,7 @@ All three suites are green — captured under [`*/results/`](rottenpotatoes/resu
 
 | Suite | Command | Result (measured) |
 |---|---|---|
-| hw-ruby-intro — RSpec | `bundle exec rspec` | **34 examples, 0 failures** (full 340/340 points) |
+| hw-ruby-intro — RSpec | `bundle exec rspec` | **34 examples, 0 failures** (full 300/300 points) |
 | RottenPotatoes — RSpec (TDD, models + controller) | `bundle exec rspec` | **19 examples, 0 failures** |
 | RottenPotatoes — Cucumber (BDD, features) | `bundle exec cucumber` | **6 scenarios, 42 steps, 0 failures** |
 
